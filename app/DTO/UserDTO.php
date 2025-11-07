@@ -6,9 +6,9 @@ use Illuminate\Support\Facades\Hash;
 class UserDTO
 {
     public function __construct(
-        private string $name,
-        private string $email,
-        private string $password,
+        private readonly string  $name,
+        private readonly string  $email,
+        private readonly string  $password,
     ){}
 
     //возвращает массив с полями пользователя

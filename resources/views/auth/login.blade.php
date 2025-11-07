@@ -35,7 +35,7 @@
         </div>
         <button type="submit" class="btn btn-primary">Login</button>
     </form>
-    {{--    @dd($user->images)--}}
+    {{--    @dd($user->image)--}}
     @foreach($user->images as $image)
         <img src="{{ asset($image->path) }}" width="200px" height="150px" alt="">
     @endforeach

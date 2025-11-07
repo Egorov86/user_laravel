@@ -6,8 +6,9 @@ use App\DTO\UserDTO;
 use App\Http\Requests\RegisterPostRequest;
 use App\Models\User;
 use App\Models\UserImages;
+use App\Repository\User\UserRepository;
 use App\Repository\User\UserRepositoryInterface;
-use Exception;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -63,7 +64,7 @@ class AuthController extends Controller
                 }
             }
             DB::commit();
-        }catch (Exception $exception){
+        }catch (\Exception $exception){
             Log::critical($exception->getMessage());
             DB::rollBack();
             return redirect()->back()->withErrors([$exception->getMessage()]);
@@ -73,10 +74,11 @@ class AuthController extends Controller
         return redirect()->route('login');
     }
 
-    //отображает форму входа предварительно загрузив пользователя с ID=53
+    //отображает форму входа предварительно загрузив пользователя с ID=4
     public function loginView(): View
     {
-        $user = User::query()->findOrFail(1)->load('images');
+        $user = User::query()->findOrFail(3)->load('image');
+
         return view('auth.login', ['user' => $user]);
     }
 
